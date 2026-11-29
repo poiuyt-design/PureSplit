@@ -54,7 +54,8 @@
 
 + (void)activateShortcut:(UIApplicationShortcutItem *)item withBundleIdentifier:(NSString *)bundleID forIconView:(SBIconView *)iconView {
     if ([PSPrefsManager sharedManager].enabled && [item.type isEqualToString:@"com.puresplit.openwindow"]) {
-        NSString *targetID = item.userInfo[@"bundleIdentifier"] ?: bundleID;
+        id rawID = item.userInfo[@"bundleIdentifier"];
+        NSString *targetID = [(NSString *)rawID length] ? (NSString *)rawID : bundleID;
         if (targetID.length) {
             [[PSPassthroughWindow sharedWindow] openAppInWindow:targetID];
             return;

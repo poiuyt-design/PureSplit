@@ -9,6 +9,6 @@ PureSplitPrefs_FILES = PSRootListController.m
 PureSplitPrefs_FRAMEWORKS = UIKit
 PureSplitPrefs_PRIVATE_FRAMEWORKS = Preferences
 PureSplitPrefs_INSTALL_PATH = /Library/PreferenceBundles
-PureSplitPrefs_CFLAGS = -fobjc-arc
+PureSplitPrefs_CFLAGS = -fobjc-arc -Wno-error
 
 include $(THEOS_MAKE_PATH)/bundle.mk
