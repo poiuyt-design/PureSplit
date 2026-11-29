@@ -1,0 +1,9 @@
+Package: com.puresplit.tweak
+Name: PureSplit
+Version: 1.0.0
+Architecture: iphoneos-arm64e
+Description: Pure gesture-driven floating/split-screen window tweak for iOS 17 (roothide). No visible buttons, zero clutter.
+Maintainer: PureSplit
+Author: PureSplit
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader

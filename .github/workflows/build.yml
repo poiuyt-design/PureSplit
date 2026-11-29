@@ -1,0 +1,31 @@
+name: Build PureSplit (roothide arm64e)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install roothide Theos & iOS SDK
+        run: |
+          bash -c "$(curl -fsSL https://raw.githubusercontent.com/roothide/theos/master/bin/install-theos)"
+          mkdir -p $THEOS/sdks
+          curl -fsSL -L https://github.com/theos/sdks/releases/download/master/iPhoneOS16.5.sdk.tar.xz | tar -xJ -C $THEOS/sdks
+
+      - name: Build roothide arm64e .deb
+        env:
+          THEOS: ~/theos
+          THEOS_PACKAGE_SCHEME: roothide
+        run: |
+          make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide
+
+      - name: Upload .deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PureSplit-roothide-arm64e
+          path: packages/*.deb
